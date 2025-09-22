@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Voting Age Verifier</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      color: #333;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      width: 100%;
+      max-width: 450px;
+      text-align: center;
+    }
+
+    h2 {
+      margin: 0 0 24px;
+      color: #444;
+      font-size: 28px;
+      font-weight: 600;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-size: 16px;
+      box-sizing: border-box;
+      transition: border-color 0.3s ease;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+
+    button {
+      background: #667eea;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      margin: 16px 0;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      background: #5a6fd8;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    #result {
+      margin-top: 20px;
+      font-weight: 600;
+      font-size: 18px;
+      min-height: 26px;
+      padding: 10px;
+      border-radius: 8px;
+      transition: all 0.4s ease;
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    #result.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .eligible {
+      background-color: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+
+    .not-eligible {
+      background-color: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+
+    .error {
+      background-color: #fff3cd;
+      color: #856404;
+      border: 1px solid #ffeaa7;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>🗳️ Voting Age Verifier</h2>
+    <input id="name" placeholder="Enter Full Name" autocomplete="name">
+    <input id="age" type="number" placeholder="Enter Age" min="1" max="150" autocomplete="off">
+    <button onclick="checkAge()">✅ Verify Eligibility</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function checkAge() {
+      const nameInput = document.getElementById('name');
+      const ageInput = document.getElementById('age');
+      const resultDiv = document.getElementById('result');
+
+     
+      resultDiv.className = '';
+      resultDiv.textContent = '';
+      void resultDiv.offsetWidth; 
+      resultDiv.classList.add('show');
+
+      const n = nameInput.value.trim();
+      const a = parseInt(ageInput.value, 10);
+
+      if (!n || isNaN(a) || a < 1) {
+        resultDiv.textContent = "⚠️ Please enter a valid name and age.";
+        resultDiv.className = 'error show';
+        return;
+      }
+
+      if (a >= 18) {
+        resultDiv.textContent = `🎉 ${n}, you are eligible to vote!`;
+        resultDiv.className = 'eligible show';
+      } else {
+        resultDiv.textContent = `🚫 Sorry ${n}, you are NOT eligible to vote yet.`;
+        resultDiv.className = 'not-eligible show';
+      }
+    }
+  </script>
+</body>
+</html>
